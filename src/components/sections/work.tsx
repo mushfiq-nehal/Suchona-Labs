@@ -52,7 +52,7 @@ export function Work() {
           eyebrow="Selected work"
           title={
             <>
-              Projects we're <span className="gradient-text">proud to ship</span>
+              Projects we&apos;re <span className="gradient-text">proud to ship</span>
             </>
           }
           description="A small sampling of recent builds across AI, fintech and enterprise software."

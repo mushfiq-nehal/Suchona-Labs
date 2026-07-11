@@ -76,7 +76,7 @@ export function Testimonials() {
               </div>
 
               <blockquote className="mt-4 text-[15px] leading-relaxed text-white/80">
-                "{t.quote}"
+                &ldquo;{t.quote}&rdquo;
               </blockquote>
 
               <figcaption className="mt-6 flex items-center gap-3 border-t border-white/[0.06] pt-5">

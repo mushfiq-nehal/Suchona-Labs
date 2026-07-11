@@ -46,8 +46,7 @@ export function Hero() {
         <div
           className="h-full w-full bg-cover bg-[75%_center] bg-no-repeat"
           style={{
-            backgroundImage:
-              "url('/ChatGPT%20Image%20Jul%2011,%202026,%2011_55_43%20PM.png')",
+            backgroundImage: "url('/hero-background.png')",
           }}
         />
       </motion.div>

@@ -169,7 +169,7 @@ export function Logo3D({ className, depth = 30, step = 1.3, style }: Props) {
 
         {/* Specular highlight strip on upper-left of each slab */}
         {SLABS.map((corners) => {
-          const [tl, tr, , bl] = corners;
+          const [tl, tr] = corners;
           // Thin strip along top edge, ~6 units thick perpendicular to top
           const stripPts = poly([
             tl,
