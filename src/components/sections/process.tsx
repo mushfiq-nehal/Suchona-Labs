@@ -52,7 +52,7 @@ const STEPS: Step[] = [
 
 export function Process() {
   return (
-    <section id="process" className="relative py-24 sm:py-32">
+    <section id="process" className="relative py-20 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
           eyebrow="Our process"
@@ -64,7 +64,7 @@ export function Process() {
           description="Five battle-tested phases that turn ambitious ideas into shipped software — without the chaos."
         />
 
-        <div className="relative mt-16">
+        <div className="relative mt-12 sm:mt-16">
           {/* Vertical timeline line for mobile, horizontal for desktop.
               On desktop we sit it exactly at the icon centers (top-6 + half of h-12 = 36px)
               and constrain its width so it spans icon-to-icon, not edge-to-edge. */}
@@ -73,7 +73,7 @@ export function Process() {
             className="absolute left-6 top-0 h-full w-px bg-gradient-to-b from-orange-500/40 via-white/10 to-transparent lg:left-[10%] lg:right-[10%] lg:top-[48px] lg:h-px lg:bg-gradient-to-r lg:from-orange-500/40 lg:via-white/10 lg:to-transparent"
           />
 
-          <ol className="relative grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-6">
+          <ol className="relative grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-5 lg:gap-6">
             {STEPS.map((step, i) => (
               <motion.li
                 key={step.title}

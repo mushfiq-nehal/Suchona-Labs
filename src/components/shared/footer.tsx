@@ -59,8 +59,8 @@ export function Footer() {
     <footer className="relative border-t border-white/[0.06] bg-[#070708]">
       <div className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
 
-      <div className="mx-auto max-w-6xl px-5 pt-20 pb-10">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-6">
+      <div className="mx-auto max-w-6xl px-5 pt-16 pb-10 sm:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 lg:grid-cols-6 lg:gap-10">
           <div className="col-span-2 max-w-sm">
             <SuchonaMark style={{ height: "64px" }} />
             <p className="mt-5 text-sm leading-relaxed text-white/55">
@@ -124,9 +124,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-white/45 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/45 sm:mt-14 sm:flex-row sm:items-center sm:gap-4 sm:pt-8">
           <p>© 2026 Suchona Labs. All rights reserved.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="#" className="hover:text-white">
               Privacy Policy
             </Link>

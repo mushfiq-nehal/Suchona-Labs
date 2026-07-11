@@ -9,8 +9,6 @@ import {
   Smartphone,
   Layers,
   Cloud,
-  Palette,
-  Plug,
   ArrowUpRight,
 } from "lucide-react";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -68,25 +66,11 @@ const SERVICES: Service[] = [
     Icon: Cloud,
     features: ["AWS · GCP · Azure", "Kubernetes", "Observability"],
   },
-  {
-    title: "UI/UX Design",
-    description:
-      "Conversion-oriented product design, design systems and prototypes that de-risk engineering work.",
-    Icon: Palette,
-    features: ["Product Design", "Design Systems", "Prototyping"],
-  },
-  {
-    title: "API Integrations",
-    description:
-      "Cleanly connect Stripe, OpenAI, HubSpot, Salesforce or any third-party into your stack.",
-    Icon: Plug,
-    features: ["REST & GraphQL", "Webhooks", "OAuth"],
-  },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="relative py-24 sm:py-32">
+    <section id="services" className="relative py-20 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
           eyebrow="What we do"

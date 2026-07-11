@@ -19,7 +19,6 @@ const NAV_LINKS = [
     ],
   },
   { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
 ];
@@ -187,7 +186,7 @@ function MobileMenu({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -10, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-4 top-20 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d0f] p-5 shadow-2xl"
+            className="absolute inset-x-4 top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-white/10 bg-[#0d0d0f] p-5 shadow-2xl"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
@@ -199,11 +198,33 @@ function MobileMenu({
                   >
                     {item.label}
                   </Link>
+                  {item.children && (
+                    <ul className="ml-3 mb-1 flex flex-col gap-0.5 border-l border-white/10 pl-3">
+                      {item.children.map((child) => (
+                        <li key={child.label}>
+                          <Link
+                            href={child.href}
+                            onClick={onClose}
+                            className="block rounded-xl px-3 py-2 text-sm text-white/60 transition-colors hover:bg-white/[0.04] hover:text-white"
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
             <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4">
-              <Button href="#contact" variant="primary" size="md" showArrow>
+              <Button
+                href="#contact"
+                variant="primary"
+                size="md"
+                showArrow
+                className="w-full"
+                onClick={onClose}
+              >
                 Book a Call
               </Button>
             </div>

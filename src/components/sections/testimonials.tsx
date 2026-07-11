@@ -38,7 +38,7 @@ const ITEMS: Testimonial[] = [
 
 export function Testimonials() {
   return (
-    <section className="relative py-24 sm:py-32">
+    <section className="relative py-20 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
           eyebrow="Client words"

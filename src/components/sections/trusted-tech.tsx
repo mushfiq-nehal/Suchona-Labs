@@ -48,7 +48,7 @@ export function TrustedTech() {
           Powered by the modern stack we trust
         </p>
 
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 md:grid-cols-6 lg:grid-cols-11">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 md:grid-cols-6 md:gap-4 lg:grid-cols-6 xl:grid-cols-11">
           {STACK.map((tech, i) => (
             <motion.div
               key={tech.name}

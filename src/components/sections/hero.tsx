@@ -52,30 +52,14 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Mobile: smaller hero image above text */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-        className="relative mx-auto -mb-8 h-[336px] w-[384px] sm:h-[408px] sm:w-[456px] lg:hidden"
-        aria-hidden
-      >
-        <div className="absolute inset-0 -m-8 rounded-full bg-orange-500/20 blur-[100px]" />
-        <div
-          className="h-full w-full bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "url('/ChatGPT%20Image%20Jul%2011,%202026,%2011_55_43%20PM.png')",
-          }}
-        />
-      </motion.div>
+      {/* Mobile: hero image (3D background logo) intentionally hidden */}
 
       {/* Faint vignette top + bottom */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-black via-black/40 to-transparent" />
 
-      <div className="mx-auto max-w-6xl px-5 pb-20 sm:pb-28 lg:pb-32">
-        <div className="mt-4 text-center lg:max-w-3xl lg:text-left">
-          <h1 className="font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl lg:text-[88px]">
+      <div className="mx-auto max-w-6xl px-5 pb-16 sm:pb-28 lg:pb-32">
+        <div className="text-center lg:max-w-3xl lg:text-left">
+          <h1 className="font-display text-[36px] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[88px]">
             <span className="block">
               <Reveal delay={0.05}>Build</Reveal>
             </span>
@@ -93,7 +77,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: headlineEase, delay: 0.45 }}
-            className="mt-7 max-w-2xl text-balance text-base leading-relaxed text-white/65 sm:text-lg lg:mx-0"
+            className="mx-auto mt-6 max-w-2xl text-balance text-[15px] leading-relaxed text-white/65 sm:mt-7 sm:text-lg lg:mx-0"
           >
             Suchona Labs partners with startups and enterprises to design, build
             and scale modern AI-powered web and mobile products — from first
@@ -104,7 +88,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: headlineEase, delay: 0.55 }}
-            className="mt-10 flex flex-col items-center gap-3 sm:flex-row lg:justify-start"
+            className="mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center lg:justify-start"
           >
             <Button href="#contact" size="lg" variant="primary" showArrow>
               Book a Consultation
@@ -119,7 +103,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.22em] text-white/45 lg:justify-start"
+            className="mt-10 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-white/45 sm:mt-14 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-3 sm:text-xs lg:justify-start"
           >
             <span className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]" />

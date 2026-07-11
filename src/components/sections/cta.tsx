@@ -2,12 +2,37 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, MailPlus } from "lucide-react";
+import { ArrowRight, Mail, Phone, Send, User, MailPlus } from "lucide-react";
 import { Button } from "@/components/shared/button";
 
 export function Cta() {
+  const [name, setName] = React.useState("");
+  const [phone, setPhone] = React.useState("");
+  const [email, setEmail] = React.useState("");
+
+  const canSubmit = name.trim() && phone.trim() && email.trim();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!canSubmit) return;
+
+    const subject = encodeURIComponent(
+      `Consultation request from ${name.trim()}`
+    );
+    const body = encodeURIComponent(
+      `Hi Suchona Labs team,\n\nI'd like to book a free consultation.\n\n` +
+        `Name: ${name.trim()}\n` +
+        `Phone: ${phone.trim()}\n` +
+        `Email: ${email.trim()}\n\n` +
+        `Looking forward to hearing from you.\n\nThanks,` +
+        `\n${name.trim()}`
+    );
+
+    window.location.href = `mailto:hello@suchonalabs.tech?subject=${subject}&body=${body}`;
+  };
+
   return (
-    <section id="contact" className="relative px-5 pb-24 sm:pb-32">
+    <section id="contact" className="relative px-5 pb-20 pt-4 sm:pb-32">
       <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -35,33 +60,84 @@ export function Cta() {
             </div>
 
             <h2 className="text-balance text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Let's build something{" "}
+              Let&apos;s build something{" "}
               <span className="gradient-text">amazing together.</span>
             </h2>
 
             <p className="mt-5 max-w-xl text-base text-white/65 sm:text-lg">
-              Tell us what you're building. We'll come back within one business
+              Fill in the form and we&apos;ll get back to you within one business
               day with next steps, rough scope and a senior team that fits.
             </p>
 
-            <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <Button href="mailto:hello@suchonalabs.tech" size="lg" showArrow>
-                Book a Free Consultation
-              </Button>
-              <Button href="mailto:hello@suchonalabs.tech?subject=Quote%20request" size="lg" variant="outline">
-                <MailPlus className="h-4 w-4" strokeWidth={2} />
-                Get a Quote
-              </Button>
-            </div>
+            {/* Consultation form */}
+            <form
+              onSubmit={handleSubmit}
+              className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2"
+            >
+              <Field
+                label="Your name"
+                icon={<User className="h-4 w-4" strokeWidth={2} />}
+                name="name"
+                type="text"
+                placeholder="Jane Doe"
+                value={name}
+                onChange={(v) => setName(v)}
+                autoComplete="name"
+                required
+              />
+              <Field
+                label="Your phone"
+                icon={<Phone className="h-4 w-4" strokeWidth={2} />}
+                name="phone"
+                type="tel"
+                placeholder="+880 1XXX XXX XXX"
+                value={phone}
+                onChange={(v) => setPhone(v)}
+                autoComplete="tel"
+                required
+              />
+              <Field
+                label="Your email"
+                icon={<Mail className="h-4 w-4" strokeWidth={2} />}
+                name="email"
+                type="email"
+                placeholder="you@company.com"
+                value={email}
+                onChange={(v) => setEmail(v)}
+                autoComplete="email"
+                required
+                className="sm:col-span-2"
+              />
 
-            <div className="mt-10 grid grid-cols-1 gap-4 border-t border-white/[0.07] pt-8 text-sm text-white/55 sm:grid-cols-3">
-              <Item
-                label="Email"
+              <div className="sm:col-span-2">
+                <Button
+                  type="submit"
+                  size="lg"
+                  showArrow
+                  className="w-full sm:w-auto"
+                  disabled={!canSubmit}
+                  aria-disabled={!canSubmit}
+                >
+                  <Send className="h-4 w-4" strokeWidth={2.25} />
+                  Book Consultency
+                </Button>
+              </div>
+            </form>
+
+            {/* Alternative contact options */}
+            <div className="mt-12 grid grid-cols-1 gap-3 border-t border-white/[0.07] pt-8 sm:grid-cols-2">
+              <ContactCard
+                icon={<MailPlus className="h-4 w-4" strokeWidth={2} />}
+                label="Email us"
                 value="hello@suchonalabs.tech"
                 href="mailto:hello@suchonalabs.tech"
               />
-              <Item label="Web" value="www.suchonalabs.tech" href="#" />
-              <Item label="Response time" value="Within 24 hours" />
+              <ContactCard
+                icon={<Phone className="h-4 w-4" strokeWidth={2} />}
+                label="Call us"
+                value="+880 1626 041 464"
+                href="tel:+8801626041464"
+              />
             </div>
           </div>
         </motion.div>
@@ -70,32 +146,81 @@ export function Cta() {
   );
 }
 
-function Item({
+function Field({
+  label,
+  icon,
+  name,
+  type,
+  placeholder,
+  value,
+  onChange,
+  autoComplete,
+  required,
+  className,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  name: string;
+  type: "text" | "email" | "tel";
+  placeholder?: string;
+  value: string;
+  onChange: (v: string) => void;
+  autoComplete?: string;
+  required?: boolean;
+  className?: string;
+}) {
+  return (
+    <label className={`group flex flex-col gap-1.5 ${className ?? ""}`}>
+      <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
+        {label}
+      </span>
+      <span className="relative flex items-center">
+        <span className="pointer-events-none absolute left-4 text-white/45 transition-colors group-focus-within:text-orange-400">
+          {icon}
+        </span>
+        <input
+          name={name}
+          type={type}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          autoComplete={autoComplete}
+          required={required}
+          className="h-12 w-full rounded-full border border-white/[0.08] bg-white/[0.03] pl-11 pr-4 text-[15px] text-white placeholder:text-white/35 outline-none transition-all focus:border-orange-500/50 focus:bg-white/[0.05] focus:ring-2 focus:ring-orange-500/30"
+        />
+      </span>
+    </label>
+  );
+}
+
+function ContactCard({
+  icon,
   label,
   value,
   href,
 }: {
+  icon: React.ReactNode;
   label: string;
   value: string;
-  href?: string;
+  href: string;
 }) {
-  const inner = (
-    <span>
-      <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
-        {label}
+  return (
+    <a
+      href={href}
+      className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition-all hover:border-orange-500/30 hover:bg-white/[0.05]"
+    >
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-300 transition-colors group-hover:text-orange-200">
+        {icon}
       </span>
-      <span className="mt-1 inline-flex items-center gap-1.5 text-white/80 hover:text-orange-300">
-        {value}
-        {href && <ArrowRight className="h-3.5 w-3.5" />}
+      <span className="flex min-w-0 flex-col">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
+          {label}
+        </span>
+        <span className="mt-0.5 inline-flex items-center gap-1.5 truncate text-[15px] text-white/85 transition-colors group-hover:text-orange-300">
+          {value}
+          <ArrowRight className="h-3.5 w-3.5" />
+        </span>
       </span>
-    </span>
-  );
-
-  return href ? (
-    <a href={href} className="block transition-colors">
-      {inner}
     </a>
-  ) : (
-    <div>{inner}</div>
   );
 }

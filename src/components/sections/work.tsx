@@ -46,7 +46,7 @@ const PROJECTS: Project[] = [
 
 export function Work() {
   return (
-    <section id="work" className="relative py-24 sm:py-32">
+    <section id="work" className="relative py-20 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
           eyebrow="Selected work"
